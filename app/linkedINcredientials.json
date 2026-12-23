@@ -1,0 +1,35 @@
+{
+    "sub": "U-t5gp621B",
+    "email_verified": true,
+    "name": "Amir Sohail",
+    "locale": {
+        "country": "US",
+        "language": "en"
+    },
+    "given_name": "Amir",
+    "family_name": "Sohail",
+    "email": "sohailak825@gmail.com",
+    "picture": "https://media.licdn.com/dms/image/v2/D4D03AQG6EkpbCo_wjQ/profile-displayphoto-scale_200_200/B4DaDfDRtiLAAc-/0/1790448575020?e=1798675200&v=beta&t=RyKWgbw4xQLKQMTsruTzbnfaVL0UfNWMcE6hR9t9Lvk"
+}
+
+
+curl -X POST "https://api.linkedin.com/rest/posts" -H "Authorization: Bearer AQWU3TzBfdKKtJ1qnt0tSLZHjq-_inF2DF6oZ52H9IY7eIHUad8IrEhupZNkW79w69AfCRqXqn1SUPtoa35QhSyZAWyhvv--OHp1ISl-UfcThPiX5lk9PtzC9NRYlu8TV79sLnUaE4mGkYWL2xfKQ3J6HFEU02A-Y7EZsLnEimiCQYPvYdsw6p94R7wiV8jeKRVvnpqPpEZF9MXB77zenrVANZZx-K6_0eHI2DibYcfGJ20xU1fehAhWfupyvjt1nh9zD02_ibUfzA26pWdpNkn6BVElyO2-7o8DNzRhZTLshOkBqTZxUt6A8q_dpWiN5ngj8PrmhWQseDzQiAYQdX8hOVxEvA" -H "Content-Type: application/json" -H "LinkedIn-Version: 202612" -H "X-Restli-Protocol-Version: 2.0.0" -d "{\"author\":\"urn:li:person:YOUR_MEMBER_ID\",\"commentary\":\"Testing my first LinkedIn API integration!\",\"visibility\":\"PUBLIC\",\"distribution\":{\"feedDistribution\":\"MAIN_FEED\",\"targetEntities\":[],\"thirdPartyDistributionChannels\":[]},\"lifecycleState\":\"PUBLISHED\",\"isReshareDisabledByAuthor\":false}"
+
+
+curl -X POST 'https://api.linkedin.com/rest/posts' \
+-H 'Authorization: Bearer AQWU3TzBfdKKtJ1qnt0tSLZHjq-_inF2DF6oZ52H9IY7eIHUad8IrEhupZNkW79w69AfCRqXqn1SUPtoa35QhSyZAWyhvv--OHp1ISl-UfcThPiX5lk9PtzC9NRYlu8TV79sLnUaE4mGkYWL2xfKQ3J6HFEU02A-Y7EZsLnEimiCQYPvYdsw6p94R7wiV8jeKRVvnpqPpEZF9MXB77zenrVANZZx-K6_0eHI2DibYcfGJ20xU1fehAhWfupyvjt1nh9zD02_ibUfzA26pWdpNkn6BVElyO2-7o8DNzRhZTLshOkBqTZxUt6A8q_dpWiN5ngj8PrmhWQseDzQiAYQdX8hOVxEvA' \
+-H 'Content-Type: application/json' \
+-H 'LinkedIn-Version: 202611' \
+-H 'X-Restli-Protocol-Version: 2.0.0' \
+-d '{
+  "author": "urn:li:person:U-t5gp621B",
+  "commentary": "Testing my first LinkedIn API integration!",
+  "visibility": "PUBLIC",
+  "distribution": {
+    "feedDistribution": "MAIN_FEED",
+    "targetEntities": [],
+    "thirdPartyDistributionChannels": []
+  },
+  "lifecycleState": "PUBLISHED",
+  "isReshareDisabledByAuthor": false
+}'
