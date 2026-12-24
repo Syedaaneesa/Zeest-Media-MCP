@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import LoginClient from "./LoginClient";
 import { Metadata } from "next";
 
@@ -33,7 +34,9 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <div className="w-full max-w-7xl mx-auto flex min-h-screen mt-20 items-center justify-center bg-background">
+      <Suspense fallback={<div>Loading...</div>}>
       <LoginClient />
+      </Suspense>
     </div>
   );
 }
