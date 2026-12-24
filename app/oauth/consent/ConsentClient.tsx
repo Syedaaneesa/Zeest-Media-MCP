@@ -59,6 +59,18 @@ export default function ConsentClient() {
         setError(authError?.message || "The authorization request is invalid or expired.");
         return;
       }
+
+      // Supabase returns a completed authorization with redirect_url instead of
+      // authorization_id when this client has already been granted access.
+      // Do not render an Approve button for a request that is no longer pending.
+      if (!("authorization_id" in data)) {
+        if (typeof data.redirect_url === "string" && data.redirect_url) {
+          window.location.replace(data.redirect_url);
+        } else {
+          setError("This connection has already been handled. Return to your AI client and try again.");
+        }
+        return;
+      }
       setDetails(data as AuthDetails);
     }
 

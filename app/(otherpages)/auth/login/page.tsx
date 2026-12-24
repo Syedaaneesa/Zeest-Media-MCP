@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <div className="w-full max-w-7xl mx-auto flex min-h-screen mt-20 items-center justify-center bg-background">
-      <Suspense fallback={<div>Loading...</div>}>
-      <LoginClient />
+      <Suspense fallback={<div className="w-full max-w-7xl mx-auto flex min-h-screen mt-20 items-center justify-center bg-background">Loading...</div>}>
+        <LoginClient />
       </Suspense>
     </div>
   );
