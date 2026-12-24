@@ -108,7 +108,7 @@ export default function NewYearPromoBar() {
           </svg>
 
           <span className="whitespace-nowrap text-[9px] font-extrabold tracking-[.7px] sm:text-[10px]">
-            NEW YEAR DISCOUNTS
+            CHRISTMAS DISCOUNT
           </span>
         </div>
 

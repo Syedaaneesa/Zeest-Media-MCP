@@ -8,6 +8,10 @@ export async function GET(request: Request) {
   if (!supabaseUrl) return NextResponse.json({ error: "OAuth authorization server is not configured." }, { status: 503 });
   return NextResponse.json({
     resource: `${origin}/api/mcp/`,
+    resource_name: "Zeest Media MCP",
+    resource_documentation: `${origin}/mcp`,
+    logo_uri: `${origin}/favicon.ico`,
+    resource_logo_uri: `${origin}/favicon.ico`,
     authorization_servers: [`${supabaseUrl}/auth/v1`],
     bearer_methods_supported: ["header"],
     scopes_supported: ["openid", "email", "profile"],

@@ -23,7 +23,7 @@ import {
   Phone,
 } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 
 type Mode = "register" | "login";
@@ -43,21 +43,15 @@ const LoginClient = () => {
   const [fullName, setFullName] = useState("");
   const [company, setCompany] = useState("");
   const [phone, setPhone] = useState("");
-  const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
+  const searchParams = useSearchParams();
+  const redirectParam = searchParams.get("redirect");
+  const redirectUrl = redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//")
+    ? redirectParam
+    : null;
 
   const router = useRouter();
   const { setUser } = useAuth();
   const supabase = getSupabaseBrowserClient();
-
-  // Read redirect query param
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const redirectParam = params.get("redirect");
-
-    if (redirectParam && redirectParam.startsWith("/") && !redirectParam.startsWith("//")) {
-      setRedirectUrl(redirectParam);
-    }
-  }, []);
 
   // If user is already logged in → redirect
   useEffect(() => {
